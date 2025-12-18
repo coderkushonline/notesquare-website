@@ -6,9 +6,9 @@
     <title>Register - NoteSquare</title>
     <link rel= "stylesheet" href="style_2.css"/>
 
+  <link rel="icon" type="image/x-icon" href="Images/favicon.jpg">
 </head>
 <body>
-
     <div class="register-container">
         <h2>Create an Account</h2>
         <p>Join NoteSquare and start sharing notes!</p>

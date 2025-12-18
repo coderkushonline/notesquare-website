@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>NoteSquare - Contact Us</title>
   <link rel="stylesheet" href="style.css"/>
+  
+  <link rel="icon" type="image/x-icon" href="Images/favicon.jpg">
   <style>
     /* Container */
     .container {
@@ -134,33 +136,33 @@
       <div class="dev-grid">
 
         <div class="dev-card">
-          <img src="https://via.placeholder.com/150" />
+          <img src="Images/developers/nischal.jpg" />
           <h3>Nischal Subedi</h3>
           <p>Frontend Developer & UI Designer</p>
         </div>
 
         <div class="dev-card">
-          <img src="https://via.placeholder.com/150" />
+          <img src="Images/developers/kushal.jpg" />
           <h3>Kushal Adhikari</h3>
-          <p>Backend & Database Engineer</p>
+          <p>Backend & AI Engineer</p>
         </div>
 
         <div class="dev-card">
-          <img src="https://via.placeholder.com/150" />
+          <img src="Images/developers/suman.jpg" />
           <h3>Suman Bhandari</h3>
-          <p>Full Stack Developer</p>
+          <p>Frontend Associate</p>
         </div>
 
         <div class="dev-card">
           <img src="https://via.placeholder.com/150" />
           <h3>Manish Adhikari</h3>
-          <p>Full Stack Developer</p>
+          <p>Documentor & Presentation Builder</p>
         </div>
 
         <div class="dev-card">
-          <img src="https://via.placeholder.com/150" />
+          <img src="Images/developers/gaurav.jpg" />
           <h3>Gaurav Paudel</h3>
-          <p>Full Stack Developer</p>
+          <p>Frontend Associate</p>
         </div>
 
       </div>

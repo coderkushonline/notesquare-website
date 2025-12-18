@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login - NoteSquare</title>
     <link rel="stylesheet" href="style_2.css"/>
+    
+  <link rel="icon" type="image/x-icon" href="Images/favicon.jpg">
 </head>
 <body>
     <div class="login-container">

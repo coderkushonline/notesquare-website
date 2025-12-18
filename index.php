@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>NoteSquare - Share Notes Easily</title>
   <link rel="stylesheet" href="style.css"/>
+
+  <link rel="icon" type="image/x-icon" href="Images/favicon.jpg">
 </head>
 <body>
 
@@ -30,9 +32,9 @@
       </div>
 
       <div class="card">
-        <h3>Bookmarks</h3>
-        <p>Save your favorite notes for later.</p>
-        <button onclick="document.location.href='bookmark.php'" class="btn">Go to Bookmarks</button>
+        <h3>Marketplace</h3>
+        <p>Get best stationery items.</p>
+        <button onclick="document.location.href='marketplace.php'" class="btn">Go to Markteplace</button>
       </div>
     </div>
   </section>

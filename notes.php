@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>NoteSquare - Notes</title>
   <link rel= "stylesheet" href="style.css" />
+  
+  <link rel="icon" type="image/x-icon" href="Images/favicon.jpg">
    <style>
         .bookmark-btn {
             padding: 10px 16px;
@@ -23,68 +25,20 @@
     </style>
 </head>
 <body>
-  <?php 
-  include 'navigation.php';
-  include 'config.php';
 
-  $search = $_GET['search'] ?? '';
-
-  $sql = "SELECT * FROM notes 
-          WHERE title LIKE '%$search%' 
-          ORDER BY created_at DESC";
-
-  $result = mysqli_query($conn, $sql);
-  ?>
+<?php include 'navigation.php'; ?>
 
   <div class="container">
     <h1>All Notes</h1>
 
     <!-- Search Bar -->
-    <form class="search-box" method='GET'>
+    <div class="search-box">
       <input type="text" id="searchInput" placeholder="Search notes..." onkeyup="filterNotes()" />
-      </form>
+    </div>
 
     <!-- Notes Grid -->
     <div class="notes-grid" id="notesGrid">
-      <div class="note-card" data-title="Biology Diagrams">
-        <img src="Images/Biology.webp" />
-        <h3>Biology Diagrams</h3>
-        <p>Detailed labeled diagrams for class 11–12.</p>
-        <div class="note-actions">
-          <button class="btn">View</button>
-          <button class="bookmark-btn" onclick="toggleBookmark(this, 'Biology Diagrams', 'Images/Biology.webp')">★ Bookmark</button>
-        </div>
-      </div>
-
-      <div class="note-card" data-title="Physics Formulas">
-        <img src="Images/physics.jpeg" />
-        <h3>Physics Formulas</h3>
-        <p>Complete formula sheet for quick revision.</p>
-        <div class="note-actions">
-          <button class="btn">View</button>
-          <button class="bookmark-btn" onclick="toggleBookmark(this, 'Physics Formulas', 'Images/physics.jpeg')">★ Bookmark</button>
-        </div>
-      </div>
-
-      <div class="note-card" data-title="Chemistry Notes">
-        <img src="Images/chemistry.jpg" />
-        <h3>Chemistry Notes</h3>
-        <p>Concept explanations with examples.</p>
-        <div class="note-actions">
-          <button class="btn">View</button>
-          <button class="bookmark-btn" onclick="toggleBookmark(this, 'Chemistry Notes', 'Images/chemistry.jpg')">★ Bookmark</button>
-        </div>
-      </div>
-
-      <div class="note-card" data-title="Math Solutions">
-        <img src="Images/maths.jpg" />
-        <h3>Math Solutions</h3>
-        <p>Step-by-step solutions for important chapters.</p>
-        <div class="note-actions">
-          <button class="btn">View</button>
-          <button class="bookmark-btn" onclick="toggleBookmark(this, 'Math Solutions', 'Images/maths.jpg')">★ Bookmark</button>
-        </div>
-      </div>
+     
     </div>
   </div>
 
@@ -94,41 +48,48 @@
       const cards = document.querySelectorAll(".note-card");
 
       cards.forEach(card => {
-        const title = card.getAttribute("data-title").toLowerCase();
+        const title = card.querySelector("h3").innerHTML.toLowerCase();
         card.style.display = title.includes(input) ? "block" : "none";
       });
     }
-    // Load bookmark state on page load
-    document.addEventListener("DOMContentLoaded", () => {
-        const bookmarks = JSON.parse(localStorage.getItem("bookmarks")) || [];
-
-        document.querySelectorAll(".note-card").forEach(card => {
-            let title = card.querySelector("h3").innerText;
-
-            if (bookmarks.some(b => b.title === title)) {
-                card.querySelector(".bookmark-btn").classList.add("bookmarked");
-            }
-        });
-    });
-
-    // Toggle bookmark
-    function toggleBookmark(btn, title, image) {
-        let bookmarks = JSON.parse(localStorage.getItem("bookmarks")) || [];
-
-        // Check if bookmarked
-        let exists = bookmarks.find(b => b.title === title);
-
-        if (exists) {
-            // remove
-            bookmarks = bookmarks.filter(b => b.title !== title);
-            btn.classList.remove("bookmarked");
-        } else {
-            bookmarks.push({ title, image });
-            btn.classList.add("bookmarked");
-        }
-
-        localStorage.setItem("bookmarks", JSON.stringify(bookmarks));
+   
+    
+    function addNotes(title, description, imagepath, filepath){
+      let card = `
+      <div class="note-card">
+        <img src="${imagepath}" />
+        <h3>${title}</h3>
+        <p>${description}</p>
+        <div class="note-actions">
+          <a  href="${filepath}" download><button class="btn">Download</button></a>
+          <button class="bookmark-btn" onclick="">★ Verified</button>
+        </div>
+      </div>
+      `
+      let parent = document.getElementById("notesGrid");
+      parent.insertAdjacentHTML('beforeend', card);
     }
+
+    addNotes("Physics", "Complete Physics notes for Grade 12", "Images/physics.jpeg", "notes/paper.pdf");
+
+    addNotes("Chemistry", "Organic, Inorganic & Physical Chemistry notes", "Images/chemistry.jpg", "notes/chemistry.pdf");
+
+    addNotes("Mathematics", "Algebra, Calculus and Trigonometry notes", "Images/maths.jpg", "notes/mathsreport12.pdf");
+
+    addNotes("Biology", "Detailed Biology notes with diagrams", "Images/Biology.webp", "notes/paper.pdf");
+
+    addNotes("Computer Science", "Programming fundamentals and theory notes", "Images/book.jpg", "notes/github.pdf");
+
+    addNotes("Physics Numericals", "Solved physics numerical problems", "Images/physics.jpeg", "notes/paper.pdf");
+
+    addNotes("Chemistry Numericals", "Solved chemistry numerical problems", "Images/chemistry.jpg", "notes/chemistry.pdf");
+
+    addNotes("Math Practice", "Important math practice questions", "Images/maths.jpg", "notes/mathreport12.pdf");
+
+    addNotes("Biology Practical", "Biology practical experiment notes", "Images/Biology.webp", "notes/english.pdf");
+
+    addNotes("CS Exam Notes", "Quick revision notes for CS exams", "Images/book.jpg", "notes/english.pdf");
+
   </script>
 
 </body>

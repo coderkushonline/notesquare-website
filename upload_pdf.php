@@ -4,6 +4,8 @@
   <meta charset="UTF-8">
   <title>PDF Chatbot</title>
   <link rel="stylesheet" href="style.css">
+  
+  <link rel="icon" type="image/x-icon" href="Images/favicon.jpg">
 <style>
   body {
     font-family: "Inter", Arial, sans-serif;
