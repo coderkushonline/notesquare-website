@@ -1,3 +1,25 @@
+<?php
+session_start();
+include 'db_connect.php';
+
+if (!isset($_SESSION['user_id'])) {
+    header("Location: login.php");
+    exit();
+}
+
+$search = isset($_GET['search']) ? $_GET['search'] : '';
+$sql = "SELECT * FROM notes ORDER BY created_at DESC";
+
+if ($search) {
+    $searchTerm = "%" . $search . "%";
+    $stmt = $conn->prepare("SELECT * FROM notes WHERE title LIKE ? OR subject LIKE ? ORDER BY created_at DESC");
+    $stmt->bind_param("ss", $searchTerm, $searchTerm);
+    $stmt->execute();
+    $result = $stmt->get_result();
+} else {
+    $result = $conn->query($sql);
+}
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -33,64 +55,36 @@
 
     <!-- Search Bar -->
     <div class="search-box">
-      <input type="text" id="searchInput" placeholder="Search notes..." onkeyup="filterNotes()" />
+      <form action="" method="GET">
+          <input type="text" name="search" id="searchInput" placeholder="Search notes..." value="<?php echo htmlspecialchars($search); ?>" />
+          <button type="submit" class="btn-search">Search</button>
+      </form>
     </div>
+
+    <a href="upload_note.php" class="btn-upload">+ Upload New Note</a>
 
     <!-- Notes Grid -->
     <div class="notes-grid" id="notesGrid">
-     
+        <?php if ($result->num_rows > 0): ?>
+            <?php while($row = $result->fetch_assoc()): ?>
+                <div class="note-card">
+                    <?php 
+                        $imagePath = !empty($row['cover_image']) ? htmlspecialchars($row['cover_image']) : 'Images/default_note.jpg';
+                    ?>
+                    <img src="<?php echo $imagePath; ?>" alt="Cover Image" />
+                    <h3><?php echo htmlspecialchars($row['title']); ?></h3>
+                    <p><?php echo htmlspecialchars($row['description']); ?></p>
+                    <div class="note-actions">
+                        <a href="<?php echo htmlspecialchars($row['file_path']); ?>" download class="btn-download">Download</a>
+                        <span class="verified-badge" title="Verified Note">✔</span>
+                    </div>
+                </div>
+            <?php endwhile; ?>
+        <?php else: ?>
+            <p style="text-align: center; width: 100%; color: #fff;">No notes found.</p>
+        <?php endif; ?>
     </div>
   </div>
-
-  <script>
-    function filterNotes(){
-      const input = document.getElementById("searchInput").value.toLowerCase();
-      const cards = document.querySelectorAll(".note-card");
-
-      cards.forEach(card => {
-        const title = card.querySelector("h3").innerHTML.toLowerCase();
-        card.style.display = title.includes(input) ? "block" : "none";
-      });
-    }
-   
-    
-    function addNotes(title, description, imagepath, filepath){
-      let card = `
-      <div class="note-card">
-        <img src="${imagepath}" />
-        <h3>${title}</h3>
-        <p>${description}</p>
-        <div class="note-actions">
-          <a  href="${filepath}" download><button class="btn">Download</button></a>
-          <button class="bookmark-btn" onclick="">★ Verified</button>
-        </div>
-      </div>
-      `
-      let parent = document.getElementById("notesGrid");
-      parent.insertAdjacentHTML('beforeend', card);
-    }
-
-    addNotes("Physics", "Complete Physics notes for Grade 12", "Images/physics.jpeg", "notes/paper.pdf");
-
-    addNotes("Chemistry", "Organic, Inorganic & Physical Chemistry notes", "Images/chemistry.jpg", "notes/chemistry.pdf");
-
-    addNotes("Mathematics", "Algebra, Calculus and Trigonometry notes", "Images/maths.jpg", "notes/mathsreport12.pdf");
-
-    addNotes("Biology", "Detailed Biology notes with diagrams", "Images/Biology.webp", "notes/paper.pdf");
-
-    addNotes("Computer Science", "Programming fundamentals and theory notes", "Images/book.jpg", "notes/github.pdf");
-
-    addNotes("Physics Numericals", "Solved physics numerical problems", "Images/physics.jpeg", "notes/paper.pdf");
-
-    addNotes("Chemistry Numericals", "Solved chemistry numerical problems", "Images/chemistry.jpg", "notes/chemistry.pdf");
-
-    addNotes("Math Practice", "Important math practice questions", "Images/maths.jpg", "notes/mathreport12.pdf");
-
-    addNotes("Biology Practical", "Biology practical experiment notes", "Images/Biology.webp", "notes/english.pdf");
-
-    addNotes("CS Exam Notes", "Quick revision notes for CS exams", "Images/book.jpg", "notes/english.pdf");
-
-  </script>
 
 </body>
 </html>

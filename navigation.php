@@ -1,10 +1,19 @@
 <?php
-session_start();
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 ?>
 
 <nav class="navigationbar">
     <div class="logo" onclick="document.location.href='index.php'">NoteSquare ✦</div>
-    <ul>
+    
+    <div class="hamburger" id="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+    <ul id="nav-links">
       <li><a href="index.php">Home</a></li>
       <li><a href="notes.php">Notes</a></li>
       <li><a href="marketplace.php">Marketplace</a></li>
@@ -13,6 +22,7 @@ session_start();
       <?php if (isset($_SESSION['user_id'])): ?>
 
           <!-- SHOW THESE ONLY IF LOGGED IN -->
+          <li><a href="profile.php">Profile</li>
           <li><a href="logout.php" class="btn-auth">Logout</a></li>
 
       <?php else: ?>
@@ -25,3 +35,12 @@ session_start();
 
     </ul>
 </nav>
+
+<script>
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('nav-links');
+
+    hamburger.addEventListener('click', () => {
+        navLinks.classList.toggle('active');
+    });
+</script>

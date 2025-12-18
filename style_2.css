@@ -2,10 +2,11 @@
             margin: 0;
             font-family: 'Poppins', sans-serif;
             background: linear-gradient(135deg, #4E73DF, #6F42C1);
-            height: 100vh;
+            min-height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
+            padding: 20px;
         }
 
         .register-container {
@@ -122,4 +123,15 @@
             .login-container {
                 width: 90%;
                 padding: 1.5rem;}
+        }
+
+        /* Improved Mobile Typography for Auth Pages */
+        @media (max-width: 450px) {
+            .register-container, .login-container {
+                width: 100% !important;
+                padding: 1.5rem !important;
+                margin: 10px !important;
+            }
+            h2 { font-size: 24px !important; }
+            p { font-size: 14px !important; }
         }

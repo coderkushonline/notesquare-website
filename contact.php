@@ -117,7 +117,7 @@
     }
 
     @media(max-width: 768px){
-      nav { padding: 20px 30px; }
+      /* nav { padding: 20px 30px; }  Removed to avoid conflict with style.css */
       .form-section { width: 90%; }
       h1 { font-size: 36px; }
     }

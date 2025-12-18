@@ -63,7 +63,7 @@
 
         bookmarks.forEach(b => {
             container.innerHTML += `
-              <div class="note-card" data-title="${b.title} style="height:160px; width:100%;">
+              <div class="note-card" data-title="${b.title}">
                 <img src="${b.image}">
                 <h3>${b.title}</h3>
                 <button class="btn">View</button>

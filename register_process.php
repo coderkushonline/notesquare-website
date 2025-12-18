@@ -1,11 +1,6 @@
 <?php
-
-// Database connection
-$conn = mysqli_connect("localhost", "root", "", "notesquare");
-
-if (!$conn) {
-    die("Connection failed: " . mysqli_connect_error());
-}
+session_start();
+include 'db_connect.php';
 
 // Get form data
 $fullname = $_POST['fullname'];
@@ -16,34 +11,35 @@ $confirm = $_POST['confirm_password'];
 
 // Check password match
 if ($password !== $confirm) {
-    echo "Passwords do not match!";
-    header('Location: register.php');
+    header('Location: register.php?error=Passwords do not match');
+    exit();
 }
 
-// Password hashing (simple and safe)
+// Password hashing
 $hashed_password = password_hash($password, PASSWORD_DEFAULT);
 
-// Check if email or username exists (simple)
-$check = mysqli_query($conn, 
-    "SELECT * FROM users WHERE email='$email' OR username='$username'"
-);
+// Check if email or username exists
+$stmt = $conn->prepare("SELECT * FROM users WHERE email=? OR username=?");
+$stmt->bind_param("ss", $email, $username);
+$stmt->execute();
+$result = $stmt->get_result();
 
-if (mysqli_num_rows($check) > 0) {
-    echo "Email or username already exists!";
-    header("Location: register.php");
+if ($result->num_rows > 0) {
+    header("Location: register.php?error=Email or username already exists");
+    exit();
 }
 
 // Insert user
-$sql = "INSERT INTO users (fullname, email, username, password) 
-        VALUES ('$fullname', '$email', '$username', '$hashed_password')";
+$stmt = $conn->prepare("INSERT INTO users (fullname, email, username, password) VALUES (?, ?, ?, ?)");
+$stmt->bind_param("ssss", $fullname, $email, $username, $hashed_password);
 
-if (mysqli_query($conn, $sql)) {
-    echo "Registration successful!";
-    header("Location: login.php");
+if ($stmt->execute()) {
+    header("Location: login.php?success=Registration successful! Please login.");
+    exit();
 } else {
-    echo "Error: " . mysqli_error($conn);
+    header("Location: register.php?error=Registration failed: " . $conn->error);
+    exit();
 }
 
-mysqli_close($conn);
-
+$conn->close();
 ?>

@@ -13,6 +13,16 @@
         <h2>Create an Account</h2>
         <p>Join NoteSquare and start sharing notes!</p>
 
+        <!-- Display error/success -->
+        <?php 
+            if (isset($_GET['error'])) {
+                echo "<p class='error-message' style='color:red; margin-bottom: 15px;'>". htmlspecialchars($_GET['error']) ."</p>";
+            }
+            if (isset($_GET['success'])) {
+                echo "<p class='success-message' style='color:green; margin-bottom: 15px;'>". htmlspecialchars($_GET['success']) ."</p>";
+            }
+        ?>
+
         <form action="register_process.php" method="POST">
 
             <div class="input-group">

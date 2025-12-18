@@ -1,3 +1,10 @@
+<?php
+session_start();
+if (!isset($_SESSION['user_id'])) {
+    header("Location: login.php");
+    exit();
+}
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -119,6 +126,17 @@
 
   #chatBox::-webkit-scrollbar-track {
     background: transparent;
+  }
+
+  @media (max-width: 768px) {
+    .container {
+        margin: 20px auto;
+        padding: 20px;
+        width: 90%;
+    }
+    h1 {
+        font-size: 1.8rem;
+    }
   }
 </style>
 
